@@ -4,6 +4,7 @@ import com.bridgelabz.hellorest.dto.UserDTO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -49,5 +50,15 @@ public class HelloController {
     @PostMapping("/post")
     public String sayHelloPost(@RequestBody UserDTO user) {       // JSON body is converted to UserDTO
         return "Hello " + user.getFirstName() + " " + user.getLastName() + " from BridgeLabz";
+    }
+
+    /*
+    Make REST Call to show Hello Mark Taylor from BridgeLabz
+    - Use PUT Request Method and pass first name as Path Variable and last name as Query Parameter
+    */
+    // Spring treats /Mark and /Mark/ as different URLs, so both are mapped
+    @PutMapping({"/put/{firstName}", "/put/{firstName}/"})
+    public String sayHelloPut(@PathVariable String firstName, @RequestParam String lastName) {
+        return "Hello " + firstName + " " + lastName + " from BridgeLabz";
     }
 }
