@@ -2,6 +2,7 @@ package com.bridgelabz.hellorest.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController                  // return values go straight into the response body
@@ -16,5 +17,14 @@ public class HelloController {
     @GetMapping
     public String sayHello() {
         return "Hello from BridgeLabz";
+    }
+
+    /*
+    Make REST Call to show Hello Mark from BridgeLabz
+    - Use GET Request Method and pass name as query parameter
+    */
+    @GetMapping("/query")
+    public String sayHelloQuery(@RequestParam String name) {      // name comes after ? in the URL
+        return "Hello " + name + " from BridgeLabz";
     }
 }
