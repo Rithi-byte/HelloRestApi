@@ -1,7 +1,10 @@
 package com.bridgelabz.hellorest.controller;
 
+import com.bridgelabz.hellorest.dto.UserDTO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -36,5 +39,15 @@ public class HelloController {
     @GetMapping("/param/{name}")
     public String sayHelloParam(@PathVariable String name) {      // name is part of the URL path
         return "Hello " + name + " from BridgeLabz";
+    }
+
+    /*
+    Make REST Call to show Hello Mark Taylor from BridgeLabz
+    - Use POST Request Method and pass first name and last name in the Body
+    - Create User DTO Bean with firstName and lastName as attributes
+    */
+    @PostMapping("/post")
+    public String sayHelloPost(@RequestBody UserDTO user) {       // JSON body is converted to UserDTO
+        return "Hello " + user.getFirstName() + " " + user.getLastName() + " from BridgeLabz";
     }
 }
