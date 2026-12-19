@@ -1,6 +1,7 @@
 package com.bridgelabz.hellorest.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -25,6 +26,15 @@ public class HelloController {
     */
     @GetMapping("/query")
     public String sayHelloQuery(@RequestParam String name) {      // name comes after ? in the URL
+        return "Hello " + name + " from BridgeLabz";
+    }
+
+    /*
+    Make REST Call to show Hello Mark from BridgeLabz
+    - Use GET Request Method and pass name as path variable
+    */
+    @GetMapping("/param/{name}")
+    public String sayHelloParam(@PathVariable String name) {      // name is part of the URL path
         return "Hello " + name + " from BridgeLabz";
     }
 }
